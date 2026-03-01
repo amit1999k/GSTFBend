@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GST Web App</title>
+</head>
+<body>
+<h2>Upload Flipkart GST File</h2>
+<input type="file" id="flipkartFile" />
+<button onclick="uploadFlipkart()">Process Flipkart</button>
+
+<script>
+async function uploadFlipkart() {
+    const fileInput = document.getElementById("flipkartFile");
+    const file = fileInput.files[0];
+    if (!file) {
+        alert("Select file first");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const response = await fetch("http://localhost:5000/api/flipkart", {
+        method: "POST",
+        body: formData
+    });
+
+    const result = await response.json();
+    console.log(result);
+    alert("Processed. Check console for output.");
+}
+</script>
+
+</body>
+</html>
